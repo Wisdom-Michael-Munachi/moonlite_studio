@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moonlite Studio</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background: #0e0e0e;
+        color: white;
+        overflow-x: hidden;
+    }
+
+    /* ---------------------- LOADER ---------------------- */
+    #loader {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        animation: fadeOut 1s ease 2.5s forwards;
+    }
+
+    #loader img {
+        width: 180px;
+        animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(0.85); opacity: 0.6; }
+        50% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(0.85); opacity: 0.6; }
+    }
+
+    @keyframes fadeOut {
+        to { opacity: 0; visibility: hidden; }
+    }
+
+    /* ---------------------- HERO ---------------------- */
+    #hero {
+        height: 100vh;
+        background: url('images/hero.jpg') center/cover no-repeat;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        overflow: hidden;
+    }
+
+    #hero img.blob {
+        position: absolute;
+        width: 450px;
+        animation: float 6s infinite ease-in-out;
+        opacity: 0.7;
+    }
+
+    #hero img.pattern {
+        position: absolute;
+        width: 300px;
+        top: 10%;
+        right: 5%;
+        animation: rotate 12s infinite linear;
+        opacity: 0.3;
+    }
+
+    @keyframes float {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+
+    @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    #hero h1 {
+        font-size: 3.8rem;
+        font-weight: 700;
+        animation: fadeInUp 1.5s ease;
+    }
+
+    #hero p {
+        font-size: 1.2rem;
+        opacity: 0.8;
+        margin-top: 10px;
+        animation: fadeInUp 2s ease;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------------------- SECTIONS ---------------------- */
+    section {
+        padding: 100px 8%;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2.8rem;
+        margin-bottom: 60px;
+        position: relative;
+    }
+
+    .section-title::after {
+        content: "";
+        width: 70px;
+        height: 4px;
+        background: #ff5cd6;
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 5px;
+    }
+
+    /* ---------------------- ABOUT ---------------------- */
+    #about {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+    }
+
+    #about img {
+        width: 100%;
+        border-radius: 20px;
+        animation: fadeIn 2s ease;
+    }
+
+    #about p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* ---------------------- SERVICES ---------------------- */
+    #services {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+
+    .service-card {
+        background: #1a1a1a;
+        border-radius: 20px;
+        padding: 40px 20px;
+        text-align: center;
+        transition: 0.4s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card img {
+        width: 110px;
+        margin-bottom: 20px;
+        transition: 0.4s;
+    }
+
+    .service-card:hover {
+        transform: translateY(-12px);
+        background: #272727;
+    }
+
+    .service-card:hover img {
+        transform: scale(1.2);
+    }
+
+    /* ---------------------- TEAM ---------------------- */
+    #team {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 35px;
+    }
+
+    .team-card {
+        text-align: center;
+        padding: 20px;
+        background: #161616;
+        border-radius: 20px;
+        transition: 0.4s;
+    }
+
+    .team-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .team-card img {
+        width: 180px;
+        border-radius: 100%;
+        margin-bottom: 10px;
+    }
+
+    /* ---------------------- FOOTER ---------------------- */
+    footer {
+        text-align: center;
+        padding: 40px 0;
+        margin-top: 80px;
+        background: #0a0a0a;
+        color: #777;
+    }
+</style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <img src="images/loader.png" alt="Loading...">
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+        <img src="images/blobs.png" class="blob" />
+        <img src="images/moonlite_logo.png" class="pattern" />
+
+        <div>
+            <h1>Moonlite Studio</h1>
+            <p>Design • Branding • Development • Strategy</p>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div>
+            <h2 class="section-title">About Us</h2>
+            <p>
+                Moonlite Studio is a creative agency specializing in branding, UI/UX,
+                development, and marketing. We bring ideas to life through visuals,
+                motion and strong digital strategy.
+            </p>
+        </div>
+
+        <img src="images/office1.jpg" alt="About Image">
+    </section>
+
+    <!-- SERVICES -->
+    <h2 class="section-title">Our Services</h2>
+    <section id="services">
+
+        <div class="service-card">
+            <img src="images/service_marketing.png">
+            <h3>Marketing & Branding</h3>
+        </div>
+
+        <div class="service-card">
+            <img src="images/ux.jpg">
+            <h3>Web Development</h3>
+        </div>
+
+        <div class="service-card">
+            <img src="images/abstract_liquid.png">
+            <h3>Motion & Graphics</h3>
+        </div>
+
+    </section>
+
+    <!-- TEAM -->
+    <h2 class="section-title">Meet The Team</h2>
+    <section id="team">
+        <div class="team-card">
+            <img src="images/team1.png">
+            <h3>Creative Director</h3>
+        </div>
+
+        <div class="team-card">
+            <img src="images/team2.jpg">
+            <h3>Lead Developer</h3>
+        </div>
+
+        <div class="team-card">
+            <img src="images/office1.jpg">
+            <h3>Brand Strategist</h3>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Moonlite Studio • All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
